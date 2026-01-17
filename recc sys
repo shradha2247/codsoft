@@ -1,0 +1,32 @@
+# Simple Content-Based Recommendation System
+
+movies = {
+    "Inception": "Sci-Fi",
+     "stranger things": "Sci-Fi",
+    "Titanic": "Romance",
+    "People we meet on vacation": "Romance",
+    "Avengers": "Action",
+    "Mad Max: Fury Road": "Action",
+    "Interstellar": "Sci-Fi",
+    "The Notebook": "Romance",
+    "dark" : "Sci-Fi",
+    "10 things I hate about you": "Romance",    
+    "Gladiator": "Action"
+}
+
+# Recommendation function
+def recommend_movies(preferred_genre):
+    print(f"\nRecommended movies for genre: {preferred_genre}\n")
+    found = False
+    for movie, genre in movies.items():
+        if genre.lower() == preferred_genre.lower():
+            print(movie)
+            found = True
+    if not found:
+        print("No movies found for this genre.")
+
+# User input
+print("Available genres: Sci-Fi, Romance, Action")
+user_genre = input("Enter your preferred genre: ")
+
+recommend_movies(user_genre)
